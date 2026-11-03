@@ -32,16 +32,16 @@ class Quiz():
         self.question_textbox.insert("0.0", self.quiz_data["question"].iloc[self.question_number].strip())
         self.question_textbox.configure(state = "disabled")
 
-        self.btn_list[0].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8",
+        self.btn_list[0].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8", text_color = "#e6e6e6",
         text = self.quiz_data["A"].iloc[self.question_number], command = lambda: self.check_correct(0), state = "normal")
 
-        self.btn_list[1].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8",
+        self.btn_list[1].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8", text_color = "#e6e6e6",
         text = self.quiz_data["B"].iloc[self.question_number], command = lambda: self.check_correct(1), state = "normal")
 
-        self.btn_list[2].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8",
+        self.btn_list[2].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8", text_color = "#e6e6e6",
         text = self.quiz_data["C"].iloc[self.question_number], command = lambda: self.check_correct(2), state = "normal")
 
-        self.btn_list[3].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8",
+        self.btn_list[3].configure(fg_color = "#6AA647", hover_color = "#82BD60", text_color_disabled = "#B8B8B8", text_color = "#e6e6e6",
         text = self.quiz_data["D"].iloc[self.question_number], command = lambda: self.check_correct(3), state = "normal")
 
         self.next_btn.configure(command = self.next_question)
@@ -102,21 +102,33 @@ class Quiz():
         self.points_textbox.place(relx = 0.75, rely = 0.7)
 
     def next_question(self):
-        if len(self.quiz_data) > self.question_number + 1:
-            self.question_number += 1
-            self.do_quiz()
+        is_btn_clicked = False
+        for btn in self.btn_list:
+            if is_btn_clicked == False:
+                is_btn_clicked = btn.cget("state") == "disabled"
 
+        if is_btn_clicked:
+            for btn in self.btn_list:
+                btn.configure(text_color = "#e6e6e6")
+
+            if len(self.quiz_data) > self.question_number + 1:
+                self.question_number += 1
+                self.do_quiz()
+
+            else:
+                data_out = pd.read_csv("quiz_points.csv", index_col = 0)
+                data_out = pd.concat([data_out, pd.DataFrame({
+                    "quiz_name": [self.file.split("/")[-1]],
+                    "points" : [self.points],
+                    "max_points": [self.question_number + 1]
+                })],
+                ignore_index=True)
+                data_out.to_csv("quiz_points.csv")
+
+                self.back_to_menu()
         else:
-            data_out = pd.read_csv("quiz_points.csv", index_col = 0)
-            data_out = pd.concat([data_out, pd.DataFrame({
-                "quiz_name": [self.file.split("/")[-1]],
-                "points" : [self.points],
-                "max_points": [self.question_number + 1]
-            })],
-            ignore_index=True)
-            data_out.to_csv("quiz_points.csv")
-
-            self.back_to_menu()
+            for btn in self.btn_list:
+                btn.configure(text_color = "#AD1818")
 
     def back_to_menu(self):
         self.menu_points_textbox.configure(state = "normal")

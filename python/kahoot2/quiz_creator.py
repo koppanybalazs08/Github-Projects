@@ -15,16 +15,10 @@ class Quiz_Creator:
 
         self.frame = frame
         self.last_elements = last_elements
-        self.title_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the quiz", width = self.WIDTH // 2.5, font = self.FONT)
-        self.question_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the question", width = self.WIDTH // 2.5, font = FONT)
-        self.next_btn = ctk.CTkButton(self.frame, font = FONT)
-        self.submit_btn = ctk.CTkButton(self.frame, font = FONT)
+        self.next_btn = ctk.CTkButton(self.frame, font = self.FONT)
+        self.submit_btn = ctk.CTkButton(self.frame, font = self.FONT)
         self.btn_list = btn_list
-        self.options_entry_list = [
-        ctk.CTkEntry(self.frame, placeholder_text = '"A" option', width = self.WIDTH // 2, font = self.FONT),
-        ctk.CTkEntry(self.frame, placeholder_text = '"B" option', width = self.WIDTH // 2, font = self.FONT),
-        ctk.CTkEntry(self.frame, placeholder_text = '"C" option', width = self.WIDTH // 2, font = self.FONT),
-        ctk.CTkEntry(self.frame, placeholder_text = '"D" option', width = self.WIDTH // 2, font = self.FONT)]
+        self.create_entries()
 
     #creating new quiz
     def new_question(self):
@@ -98,6 +92,7 @@ class Quiz_Creator:
             for entry in self.options_entry_list:
                 entry.set("")
 
+            self.create_entries()
             return True, self.new_question()
 
         self.question_entry.configure(placeholder_text_color = "#FF9D9D")
@@ -117,3 +112,12 @@ class Quiz_Creator:
             self.last_elements.tkraise()
         else:
             self.title_entry.configure(placeholder_text_color = "#FF9D9D")
+
+    def create_entries(self):
+        self.title_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the quiz", width = self.WIDTH // 2.5, font = self.FONT)
+        self.question_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the question", width = self.WIDTH // 2.5, font = self.FONT)
+        self.options_entry_list = [
+        ctk.CTkEntry(self.frame, placeholder_text = '"A" option', width = self.WIDTH // 2, font = self.FONT),
+        ctk.CTkEntry(self.frame, placeholder_text = '"B" option', width = self.WIDTH // 2, font = self.FONT),
+        ctk.CTkEntry(self.frame, placeholder_text = '"C" option', width = self.WIDTH // 2, font = self.FONT),
+        ctk.CTkEntry(self.frame, placeholder_text = '"D" option', width = self.WIDTH // 2, font = self.FONT)]
