@@ -24,7 +24,7 @@ def fetch_data(sheet):
             ,"szumma_likvid":list(sum_table.loc[5,:])
             ,"profit":list(sum_table.loc[6,:])}
     
-    data_dict["honapok"] = ['Január','Február','Március', 'Április','Május','Június','Július','Augusztus','Szeptember','Október','November','December'][:len(data_dict["szumma"])]
+    data_dict["honapok"] = ['jan','feb','marc', 'apr','maj','jun','jul','aug','szept','okt','nov','dec'][:len(data_dict["szumma"])]
 
     return pd.DataFrame.from_dict(data_dict)
 
@@ -54,7 +54,7 @@ def zaro():
     sns.lineplot(ax = axes[1], data = data_table["bk_záro"], label = "Bankkártya", color = "blue")
 
     #x tengely
-    plt.xticks(ticks = list(range(0,12)), labels = data_table["honapok"], rotation = 30)
+    plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
 
     plt.savefig(f"kimutatasok/zaro_{sheet}.png")
     plt.show()
@@ -74,28 +74,28 @@ def be_ki():
     #formázás
     plt.ylabel("Forint")
     plt.xlabel("Hónap")
-    plt.xticks(ticks = list(range(0,12)), labels = data_table["honapok"], rotation = 30)
+    plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
     plt.savefig(f"kimutatasok/be_ki_{sheet}.png")
     plt.show()
 
 #bankártya és készpénz használatának aránya (kiadás | bevétel)
-def kp_bk_arany():
-    kp_ki_mean = data_table["kp_ki"].mean()
-    bk_ki_mean = data_table["bk_ki"].mean()
-    kp_be_mean = data_table["kp_be"].mean()
-    bk_be_mean = data_table["bk_be"].mean()
+def kp_bk_arany(honap):
+    kp_ki = data_table._get_value(data_table.index[data_table["honapok"] == honap][0], "kp_ki")
+    bk_ki = data_table._get_value(data_table.index[data_table["honapok"] == honap][0], "bk_ki")
+    kp_be = data_table._get_value(data_table.index[data_table["honapok"] == honap][0], "kp_be")
+    bk_be = data_table._get_value(data_table.index[data_table["honapok"] == honap][0], "bk_be")
 
-    ki_sum = kp_ki_mean + bk_ki_mean
-    be_sum = kp_be_mean + bk_be_mean
+    ki_sum = kp_ki + bk_ki
+    be_sum = kp_be + bk_be
 
     fig, axes = plt.subplots(2, 1, sharex=True, figsize = (8,8))
-    fig.suptitle("Bankkártya és Készpénz használati aránya")
+    fig.suptitle(f"Bankkártya és Készpénz használati aránya ({honap})")
 
     #kördiagramok
-    axes[0].pie([kp_be_mean, bk_be_mean], labels = [f"készpénz bevétel: {kp_be_mean / be_sum * 100 :.2f}%", f"bankkártya bevétel: {bk_be_mean / be_sum * 100 :.2f}%"], colors = ["green", "blue"], explode = [0.1, 0.1], shadow = True)
-    axes[1].pie([kp_ki_mean, bk_ki_mean], labels = [f"készpénz kiadás: {kp_ki_mean / ki_sum * 100 :.2f}%", f"bankkártya kiadás: {bk_ki_mean / ki_sum * 100 :.2f}%"], colors = ["limegreen", "cornflowerblue"], explode = [0.1, 0.1], shadow = True)
+    axes[0].pie([kp_be, bk_be], labels = [f"készpénz bevétel: {kp_be / be_sum * 100 :.2f}%", f"bankkártya bevétel: {bk_be / be_sum * 100 :.2f}%"], colors = ["green", "blue"], explode = [0.1, 0.1], shadow = True)
+    axes[1].pie([kp_ki, bk_ki], labels = [f"készpénz kiadás: {kp_ki / ki_sum * 100 :.2f}%", f"bankkártya kiadás: {bk_ki / ki_sum * 100 :.2f}%"], colors = ["limegreen", "cornflowerblue"], explode = [0.1, 0.1], shadow = True)
 
-    plt.savefig(f"kimutatasok/kp_bk_arany_{sheet}.png")
+    plt.savefig(f"kimutatasok/kp_bk_arany_{sheet}_{honap}.png")
     plt.show()
 
 #Profit
@@ -107,7 +107,7 @@ def profit():
         if value >= 0:
             color_palette.append("green")
         elif value < 0:
-            color_palette.append("red") 
+            color_palette.append("red")
     
 
     plt.figure(figsize = (8,6))
@@ -119,7 +119,7 @@ def profit():
     #formázás
     plt.ylabel("Forint")
     plt.xlabel("Hónap")
-    plt.xticks(ticks = list(range(0,12)), labels = data_table["honapok"], rotation = 30)
+    plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
     plt.savefig(f"kimutatasok/profit_{sheet}.png")
     plt.show()
 
@@ -146,7 +146,7 @@ while kimutatas_tipus != "6":
     elif kimutatas_tipus == "2":
         be_ki()
     elif kimutatas_tipus == "3":
-        kp_bk_arany()
+        kp_bk_arany(input("Hónap ékezetek nélkül (pl: szept, marc): ").strip())
     elif kimutatas_tipus == "4":
         profit()
     elif kimutatas_tipus == "5":
