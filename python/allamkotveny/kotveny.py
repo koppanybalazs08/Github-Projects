@@ -1,8 +1,9 @@
 import pandas as pd
+import numpy
 
 def open(path):
-    data = pd.read_excel(path)
-    data.rename(columns = {"Sorozat" : "sorozat",
+    base_data = pd.read_excel(path)
+    base_data.rename(columns = {"Sorozat" : "sorozat",
                             "Kibocsátás\ndátuma" : "kibocsatas",
                             "Lejárat\ndátuma" : "lejarat",
                             "Kamatfizetés" : "kamatfizetes",
@@ -10,15 +11,27 @@ def open(path):
                             "Kamat\nmértéke" : "kamat",
                             "Féléves\nkamatok" : "kamat_feleves"}, inplace = True)
     
-    data = data[data["sorozat"] != "Sorozat"]
-    data.drop(columns = ["kamat_feleves"], inplace = True)
+    interest_data = base_data[base_data["sorozat"] != "Sorozat"]
+    interest_data.drop(columns = ["kamat_feleves"], inplace = True)
 
-    data.loc[:,["sorozat", "kibocsatas", "lejarat", "kamatfizetes"]] = data.loc[:,["sorozat", "kibocsatas", "lejarat", "kamatfizetes"]].ffill()
-    data.dropna(inplace = True)
-    data.reset_index(drop = True, inplace = True)
-    return data
+    interest_data.loc[:,["sorozat", "kibocsatas", "lejarat", "kamatfizetes"]] = interest_data.loc[:,["sorozat", "kibocsatas", "lejarat", "kamatfizetes"]].ffill()
+    interest_data.dropna(inplace = True)
+    interest_data.reset_index(drop = True, inplace = True)
+
+    time_data = pd.DataFrame({"start" : [], "finish" : []})
+    for i,period in enumerate(interest_data["kamatozasi_idoszak"]):
+        start = period.split(" - ")[0]
+        finish = period.split(" - ")[1]
+        time_data.loc[i] = [start, finish]
+
+    time_data.reset_index(inplace = True, drop = True)
+    time_periods = pd.concat([pd.DataFrame(interest_data["sorozat"]), time_data], ignore_index = True, axis = 1)
+
+    interest_data.drop(columns = ["kamatozasi_idoszak", "kamatfizetes"], inplace = True)
+    return interest_data, time_periods
 
 
-allamkotveny = open("excel/allamkotveny.xlsx")
-allamkotveny.to_excel("excel/allamkotveny_formatted.xlsx")
-print(allamkotveny.head(40))
+bond_interest, bond_periods  = open("excel/allamkotveny.xlsx")
+bond_interest.to_excel("excel/kamat.xlsx")
+bond_periods.to_excel("excel/idoszakok.xlsx")
+print(bond_interest.head(40))
