@@ -28,8 +28,14 @@ def open(path):
     time_periods.rename(columns = {0 : "sorozat", 1 : "idoszak_kamatozas" , 2 : "idoszak_kezdete", 3 : "idoszak_vege"}, inplace = True)
     print(time_periods.head())
 
-    interest_data.drop(columns = ["kamatozasi_idoszak", "kamatfizetes"], inplace = True)
+    interest_data.drop(columns = ["kamatozasi_idoszak", "kamatfizetes", "kamat"], inplace = True)
     interest_data = interest_data.drop_duplicates()
+
+    kamat_mean = []
+    for sorozat in interest_data["sorozat"]:
+        kamat_mean.append(time_periods.loc[time_periods["sorozat"] == sorozat]["idoszak_kamatozas"].mean())
+    interest_data["kamat_atlag"] = kamat_mean
+    
     return interest_data, time_periods
 
 
