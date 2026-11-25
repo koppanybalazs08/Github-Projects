@@ -6,10 +6,11 @@ import pandas as pd
 
 class Quiz():
 
-    def __init__(self, WIDTH : int, last_elements, FONT, frame, btn_list, menu_points_textbox):
+    def __init__(self, WIDTH : int, last_elements, FONT, frame, btn_list, menu_points_textbox, COLORS):
         #create width, font, output data, points and elements
         self.WIDTH = WIDTH
         self.FONT = FONT
+        self.COLORS = COLORS
         self.quiz_data = None
         self.points = 0
         self.question_number = 0
@@ -20,8 +21,8 @@ class Quiz():
         self.last_elements = last_elements
         self.btn_list = btn_list
         self.next_btn = ctk.CTkButton(frame, font = FONT, text = "Next")
-        self.question_textbox = ctk.CTkTextbox(frame, width = self.WIDTH, height = 60, font = FONT, fg_color = "#dee2ee")
-        self.points_textbox = ctk.CTkTextbox(frame, width = 100, height = 40, font = FONT, fg_color = "#dee2ee")
+        self.question_textbox = ctk.CTkTextbox(frame, width = self.WIDTH, height = 60, font = FONT, fg_color = self.COLORS)
+        self.points_textbox = ctk.CTkTextbox(frame, width = 100, height = 40, font = FONT, fg_color = self.COLORS)
         self.menu_points_textbox = menu_points_textbox
 
     def do_quiz(self):
@@ -75,8 +76,8 @@ class Quiz():
                     ctk_msg_box.CTkMessagebox(title = "Not valid file!", 
                                             message = "Please make sure to select a .csv file with the folowing format: question,A,B,C,D,correct",
                                             icon = "warning",
-                                            fg_color = "#dee2ee",
-                                            bg_color = "#dee2ee")
+                                            fg_color = self.COLORS,
+                                            bg_color = self.COLORS)
             else:
                 self.back_to_menu()
                 selecting = True

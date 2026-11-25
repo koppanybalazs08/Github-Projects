@@ -18,6 +18,7 @@ class Quiz_Creator:
         self.next_btn = ctk.CTkButton(self.frame, font = self.FONT)
         self.submit_btn = ctk.CTkButton(self.frame, font = self.FONT)
         self.btn_list = btn_list
+        self.title_entry = None
         self.create_entries()
 
     #creating new quiz
@@ -103,6 +104,7 @@ class Quiz_Creator:
     #save quiz to file, and reset the data_out DataFrame
     def submit_quiz(self):
         is_valid, func = self.save_question()
+        print(is_valid, self.title_entry.get(), sep = "-")
         if is_valid and self.title_entry.get() != "":
             self.data_out.to_csv(f"{self.title_entry.get()}.csv")
 
@@ -114,7 +116,8 @@ class Quiz_Creator:
             self.title_entry.configure(placeholder_text_color = "#FF9D9D")
 
     def create_entries(self):
-        self.title_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the quiz", width = self.WIDTH // 2.5, font = self.FONT)
+        if self.title_entry == None:
+            self.title_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the quiz", width = self.WIDTH // 2.5, font = self.FONT)
         self.question_entry = ctk.CTkEntry(self.frame, placeholder_text = "Title of the question", width = self.WIDTH // 2.5, font = self.FONT)
         self.options_entry_list = [
         ctk.CTkEntry(self.frame, placeholder_text = '"A" option', width = self.WIDTH // 2, font = self.FONT),
