@@ -57,7 +57,6 @@ def zaro():
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
 
     plt.savefig(f"kimutatasok/zaro_{sheet}.png")
-    plt.show()
 
 #bevétel és kiadás
 def be_ki():
@@ -76,7 +75,7 @@ def be_ki():
     plt.xlabel("Hónap")
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
     plt.savefig(f"kimutatasok/be_ki_{sheet}.png")
-    plt.show()
+
 
 #bankártya és készpénz használatának aránya (kiadás | bevétel)
 def kp_bk_arany(honap):
@@ -96,7 +95,6 @@ def kp_bk_arany(honap):
     axes[1].pie([kp_ki, bk_ki], labels = [f"készpénz kiadás: {kp_ki / ki_sum * 100 :.2f}%", f"bankkártya kiadás: {bk_ki / ki_sum * 100 :.2f}%"], colors = ["limegreen", "cornflowerblue"], explode = [0.1, 0.1], shadow = True)
 
     plt.savefig(f"kimutatasok/kp_bk_arany_{sheet}_{honap}.png")
-    plt.show()
 
 #Profit
 def profit():
@@ -121,14 +119,13 @@ def profit():
     plt.xlabel("Hónap")
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
     plt.savefig(f"kimutatasok/profit_{sheet}.png")
-    plt.show()
 
 
 kimutatas_tipus = None
 
 sheet = input("Év: ")
 data_table = fetch_data(sheet)
-
+"""
 #menü, mainloop
 while kimutatas_tipus != "6":
 
@@ -151,3 +148,9 @@ while kimutatas_tipus != "6":
         profit()
     elif kimutatas_tipus == "5":
         write_data()
+    else:
+        continue
+
+    if int(kimutatas_tipus) < 5:
+        plt.show()
+"""

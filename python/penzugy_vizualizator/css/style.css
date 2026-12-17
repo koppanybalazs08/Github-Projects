@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    font-family: "Roboto Condensed";
+    font-size: 20px;
+    line-height: 1.5;
+    font-style: normal;
+    font-weight: 400;
+    color: #444;
+    background-color: #E3F2FD;
+}
+
+footer{
+    background-color: #52892F;
+    color: #E3F2FD;
+}
+
+.card{
+    transition: all 200ms ease !important;
+}
+
+.card:hover{
+    transform: scale(1.025) !important;
+}
+
+.btn-outline-warning{
+    color: #073B3A !important;
+    border-color: #073B3A !important;
+}
+
+.btn-outline-warning:hover{
+    color: #E3F2FD !important;
+    background-color: #073B3A !important;
+}
