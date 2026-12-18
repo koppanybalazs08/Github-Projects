@@ -1,14 +1,22 @@
-from pyscript import web, when, display, fs
+from pyscript import web, when, display, fs, HTML
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 async def connect(func, *args):
     await fs.mount("/project", id = "project")
-    func(*args)
-    await fs.sync("/project")
+    img = func(*args)
+
+    display(img, target = "#img", append=False)
+    img = web.page.find("img")[0]
+
+    img.style["width"] = "750px"
+    img.style["height"] = "750px"
+    img.style["display"] = "block"
+    img.style["margin-right"] = "auto"
+    img.style["margin-left"] = "auto"
+
     await fs.unmount("/project")
-    print("kész")
 
 
 #Adat szerzés és tisztítás 
@@ -47,7 +55,7 @@ def zaro(sheet):
     data_table = fetch_data(sheet)
 
     #formázás
-    fig, axes = plt.subplots(2, 1, sharex=True, figsize = (8,8))
+    fig, axes = plt.subplots(2, 1, sharex = True, figsize = (8,8))
     fig.suptitle("Záró összegek (Ft)")
     fig.supxlabel("Hónap")
 
@@ -67,26 +75,27 @@ def zaro(sheet):
     #x tengely
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
 
-    plt.savefig(f"/project/kimutatasok/zaro_{sheet}.png")
+    return fig
 
 #bevétel és kiadás
 def be_ki(sheet):
     data_table = fetch_data(sheet)
 
-    plt.figure(figsize = (8,6))
+    fig, axes = plt.subplots(figsize = (8,8))
     plt.title("Kiadások és bevételek(Ft)")
 
-    sns.lineplot(data = data_table["kp_ki"], label = "Készpénz kiadás", color = "limegreen")
-    sns.lineplot(data = data_table["kp_be"], label = "Készpénz bevétel", color = "green")
+    sns.lineplot(ax = axes, data = data_table["kp_ki"], label = "Készpénz kiadás", color = "limegreen")
+    sns.lineplot(ax = axes, data = data_table["kp_be"], label = "Készpénz bevétel", color = "green")
 
-    sns.lineplot(data = data_table["bk_ki"], label = "Bankkártya kiadás", color = "cornflowerblue")
-    sns.lineplot(data = data_table["bk_be"], label = "Bankkártya bevétel", color = "blue")
+    sns.lineplot(ax = axes, data = data_table["bk_ki"], label = "Bankkártya kiadás", color = "cornflowerblue")
+    sns.lineplot(ax = axes, data = data_table["bk_be"], label = "Bankkártya bevétel", color = "blue")
 
     #formázás
     plt.ylabel("Forint")
     plt.xlabel("Hónap")
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
-    plt.savefig(f"/project/kimutatasok/be_ki_{sheet}.png")
+
+    return fig
 
 
 #bankártya és készpénz használatának aránya (kiadás | bevétel)
@@ -110,6 +119,8 @@ def kp_bk_arany(sheet, honap):
 
     plt.savefig(f"/project/kimutatasok/kp_bk_arany_{sheet}_{honap}.png")
 
+    return fig
+
 
 #Profit
 def profit(sheet):
@@ -124,18 +135,27 @@ def profit(sheet):
             color_palette.append("red")
     
 
-    plt.figure(figsize = (8,6))
+    fig, axes = plt.subplots(figsize = (8,8))
     plt.title("Havi profit(Ft)")
 
     #oszlopdiagram
-    sns.barplot(data = data_table["profit"], palette = color_palette)
+    sns.barplot(ax = axes, data = data_table["profit"], palette = color_palette)
 
     #formázás
     plt.ylabel("Forint")
     plt.xlabel("Hónap")
     plt.xticks(ticks = list(range(0, len(data_table["szumma"]))), labels = data_table["honapok"], rotation = 30)
-    plt.savefig(f"/project/kimutatasok/profit_{sheet}.png")
 
-@when("click", "#site")
-async def start_connect(event):
+    return fig
+
+@when("click", ".zaro")
+async def start_connect():
+    await connect(zaro, "2026")
+
+@when("click", ".be-ki")
+async def start_connect():
+    await connect(be_ki, "2026")
+
+@when("click", ".profit")
+async def start_connect():
     await connect(profit, "2026")
