@@ -1,4 +1,4 @@
-from pyscript import web, when, display, fs, HTML
+from pyscript import web, when, display, fs
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -7,7 +7,7 @@ async def connect(func, *args):
     await fs.mount("/project", id = "project")
     img = func(*args)
 
-    display(img, target = "#img", append=False)
+    display(img, target = "#img", append = False)
     img = web.page.find("img")[0]
 
     img.style["width"] = "750px"
@@ -117,8 +117,6 @@ def kp_bk_arany(sheet, honap):
     axes[0].pie([kp_be, bk_be], labels = [f"készpénz bevétel: {kp_be / be_sum * 100 :.2f}%", f"bankkártya bevétel: {bk_be / be_sum * 100 :.2f}%"], colors = ["green", "blue"], explode = [0.1, 0.1], shadow = True)
     axes[1].pie([kp_ki, bk_ki], labels = [f"készpénz kiadás: {kp_ki / ki_sum * 100 :.2f}%", f"bankkártya kiadás: {bk_ki / ki_sum * 100 :.2f}%"], colors = ["limegreen", "cornflowerblue"], explode = [0.1, 0.1], shadow = True)
 
-    plt.savefig(f"/project/kimutatasok/kp_bk_arany_{sheet}_{honap}.png")
-
     return fig
 
 
@@ -148,14 +146,15 @@ def profit(sheet):
 
     return fig
 
-@when("click", ".zaro")
+@when("click", ".general")
 async def start_connect():
-    await connect(zaro, "2026")
-
-@when("click", ".be-ki")
-async def start_connect():
-    await connect(be_ki, "2026")
-
-@when("click", ".profit")
-async def start_connect():
-    await connect(profit, "2026")
+    btn = web.page.find(".general")[0]
+    if btn.id == "zaro":
+        await connect(zaro, "2026")
+    elif btn.id == "be-ki":
+        await connect(be_ki, "2026")
+    elif btn.id == "profit":
+        await connect(profit, "2026")
+    else:
+        honap = web.page.find(".form-select")[0].options.selected.value
+        await connect(kp_bk_arany, "2026", honap)

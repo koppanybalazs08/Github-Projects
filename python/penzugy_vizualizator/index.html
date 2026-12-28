@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +10,12 @@
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
 </head>
-<body id = "site">
-    <head class="p-3"><h1 class="text-center">Pénzügyi vizualizátor</h1></head>
+
+<body id="site">
+
+    <head class="p-3">
+        <h1 class="text-center">Pénzügyi vizualizátor</h1>
+    </head>
     <main>
         <section class="container-fluid">
             <div class="row">
@@ -18,8 +23,8 @@
                     <div class="card p-2 text-center">
                         <div class="card-body">
                             <h5 class="card-title">Záró</h5>
-                            <p class="card-text">Hónap záró összegek (HUF)</p>
-                            <button class="btn btn-outline-warning zaro">Megnézem</button>
+                            <p class="card-text">Hónap záró összegek Forintban</p>
+                            <button class="btn btn-outline-warning kimutatas" onclick = "kimutatas('zaro')">Megnézem</button>
                         </div>
                     </div>
                 </div>
@@ -27,8 +32,8 @@
                     <div class="card p-2 text-center">
                         <div class="card-body">
                             <h5 class="card-title">Bevétel és kiadás</h5>
-                            <p class="card-text">Bankkártyás illetve készpénzes kiadások havi lebontása</p>
-                            <button class="btn btn-outline-warning be-ki">Megnézem</button>
+                            <p class="card-text">Bankkártyás illetve készpénzes kiadások havi lebontása Forintban</p>
+                            <button class="btn btn-outline-warning be-ki kimutatas" onclick = "kimutatas('be-ki')">Megnézem</button>
                         </div>
                     </div>
                 </div>
@@ -38,28 +43,51 @@
                     <div class="card px-4 py-2 text-center">
                         <div class="card-body">
                             <h5 class="card-title">Profit</h5>
-                            <p class="card-text">Profit havi lebontásban</p>
-                            <button class="btn btn-outline-warning profit">Megnézem</button>
+                            <p class="card-text">Profit havi lebontásban Forintban</p>
+                            <button class="btn btn-outline-warning kimutatas" onclick = "kimutatas('profit')">Megnézem</button>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-12 my-3">
                     <div class="card p-2 text-center">
                         <div class="card-body">
-                            <h5 class="card-title">Kimutatás</h5>
-                            <p class="card-text">Szöveg</p>
-                            <button class="btn btn-outline-warning">Megnézem</button>
+                            <h5 class="card-title">Arányok</h5>
+                            <p class="card-text">Készpénz és bankkártya használat megoszlása %-ban</p>
+                            <button class="btn btn-outline-warning kimutatas" onclick = "kimutatas('arany')">Megnézem</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="row d-flex flex-row p-3 justify-content-center" id = "img"></div>
+            <div class="row d-flex flex-row p-3 justify-content-center" id="img"></div>
         </section>
     </main>
     <footer class="text-center p-3">
+
+        <div class="modal fade" id="open_modal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">Kimutatás generálása</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-center fs-6 mt-3">Ha még nem tette, válassza ki a projekt mappáját, és engedélyezze, hogy a weboldal módosításokat hajtson végre az eszközén (kimutatások mentése nem lehetséges enélkül).</p>
+                        <div class="honap mb-3"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Mégsem</button>
+                        <button type="button" class="btn btn-outline-warning general" data-bs-dismiss="modal" id="">Generálás</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <p>2026 &copy; https://github.com/koppanybalazs08 &bull; Minden jog fenntartva!</p>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script src="js/script.js"></script>
         <script type="py" config="config/conf.json" src="main.py"></script>
     </footer>
 </body>
+
 </html>
