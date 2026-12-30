@@ -3,6 +3,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+loading_screen = web.page.find(".loading-screen")[0]
+loading_screen.style["display"] = "none"
+
 async def connect(func, *args):
     await fs.mount("/project", id = "project")
     img = func(*args)
@@ -137,7 +140,7 @@ def profit(sheet):
     plt.title("Havi profit(Ft)")
 
     #oszlopdiagram
-    sns.barplot(ax = axes, data = data_table["profit"], palette = color_palette)
+    sns.barplot(ax = axes, x = data_table["honapok"], y = data_table["profit"], palette = color_palette, hue = data_table["honapok"], legend = False)
 
     #formázás
     plt.ylabel("Forint")
